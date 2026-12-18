@@ -68,3 +68,21 @@ describe("ManifestGenerator — SCORM 1.2", () => {
     expect(manifest).not.toContain("imsss");
   });
 });
+
+describe("ManifestGenerator — typical learning time", () => {
+  test.each([
+    [5, "00:05:00"],
+    [10, "00:10:00"],
+    [45, "00:45:00"],
+    [70, "01:10:00"],
+    [600, "10:00:00"],
+  ])("formats %i minutes as %s", (learningTime, expected) => {
+    const manifest = ManifestGenerator({
+      ...baseProps,
+      scoList: [new Sco({ ...baseProps.scoList[0], learningTime })],
+      scormVersion: "1.2",
+    });
+
+    expect(manifest).toContain(`<imsmd:datetime>${expected}</imsmd:datetime>`);
+  });
+});
