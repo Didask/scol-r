@@ -26,10 +26,8 @@ export class Sco {
 }
 
 const formatLearningTime = (learningTime: number) => {
-  const intHours = Math.floor(learningTime / 60);
-  const hours = intHours > 10 ? intHours : `0${intHours}`;
-  const intMinutes = intHours > 0 ? learningTime - intHours * 60 : learningTime;
-  const minutes = intMinutes > 10 ? intMinutes : `0${intMinutes}`;
+  const hours = String(Math.floor(learningTime / 60)).padStart(2, "0");
+  const minutes = String(learningTime % 60).padStart(2, "0");
   return `${hours}:${minutes}:00`;
 };
 
